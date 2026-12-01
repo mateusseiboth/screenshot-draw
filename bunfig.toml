@@ -1,0 +1,14 @@
+# Os aliases espelham o `paths` do tsconfig.base.json (mesmos nomes, mesmos destinos).
+[alias]
+"@domain/*" = "./src/domain/*"
+"@service/*" = "./src/service/*"
+"@feature/*" = "./src/feature/*"
+"@infra/*" = "./src/infra/*"
+"@ui/*" = "./src/ui/*"
+"@style/*" = "./src/style/*"
+"@app/*" = "./src/app/*"
+"@test/*" = "./test/*"
+"@scripts/*" = "./scripts/*"
+
+[test]
+root = "./test"

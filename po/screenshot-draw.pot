@@ -1,0 +1,70 @@
+# Mensagens traduzíveis de screenshot-draw.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Arrow"
+msgstr ""
+
+msgid "Black"
+msgstr ""
+
+msgid "Blue"
+msgstr ""
+
+msgid "Clear Drawing"
+msgstr ""
+
+msgid "Ellipse"
+msgstr ""
+
+msgid "Fill Shapes"
+msgstr ""
+
+msgid "Green"
+msgstr ""
+
+msgid "Highlighter"
+msgstr ""
+
+msgid "Line"
+msgstr ""
+
+msgid "Medium"
+msgstr ""
+
+msgid "Orange"
+msgstr ""
+
+msgid "Pen"
+msgstr ""
+
+msgid "Purple"
+msgstr ""
+
+msgid "Rectangle"
+msgstr ""
+
+msgid "Red"
+msgstr ""
+
+msgid "Select Area"
+msgstr ""
+
+msgid "Thick"
+msgstr ""
+
+msgid "Thin"
+msgstr ""
+
+msgid "Triangle"
+msgstr ""
+
+msgid "Undo"
+msgstr ""
+
+msgid "White"
+msgstr ""
+
+msgid "Yellow"
+msgstr ""

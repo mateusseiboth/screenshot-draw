@@ -1,0 +1,6 @@
+{
+  "uuid": "sd-devtools@local",
+  "name": "sd devtools",
+  "description": "Liga o unsafe mode para o shell headless aceitar Eval e Screenshot.",
+  "shell-version": ["51"]
+}

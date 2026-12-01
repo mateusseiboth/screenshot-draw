@@ -1,0 +1,67 @@
+# Screenshot Draw
+
+Extensão do GNOME Shell 51 que deixa desenhar na tela de captura (Print Screen) antes de
+tirar o print. O desenho sai gravado na imagem salva em `~/Imagens/Capturas de tela` e na
+cópia da área de transferência, do mesmo jeito que o print normal.
+
+Ao abrir a tela de captura aparece uma barra no topo com:
+
+- **Ferramentas**: seleção de área (o comportamento original), caneta, marca-texto, linha,
+  seta, retângulo, elipse e triângulo.
+- **Preencher formas**: retângulo, elipse e triângulo saem sólidos (bom para tampar dado
+  sensível).
+- **Cores**: vermelho, laranja, amarelo, verde, azul, roxo, branco e preto.
+- **Espessuras**: fina, média e grossa.
+- **Desfazer** e **Limpar desenho** (limpar também se desfaz).
+
+O desenho vale nos modos **Seleção** e **Tela**. No modo **Janela** e na gravação de tela a
+barra some e a captura segue o caminho original do GNOME. Fechar a tela de captura apaga o
+desenho.
+
+## Atalhos
+
+| Tecla | Ação |
+| --- | --- |
+| `X` | Seleção de área |
+| `D` | Caneta |
+| `H` | Marca-texto |
+| `L` | Linha |
+| `A` | Seta |
+| `R` | Retângulo |
+| `E` | Elipse |
+| `T` | Triângulo |
+| `F` | Liga e desliga o preenchimento |
+| `Ctrl+Z` | Desfazer |
+
+Os atalhos da própria tela de captura (`S`, `C`, `W`, `V`, `P`, `Enter`, `Espaço`, setas)
+continuam funcionando.
+
+## Instalar a partir do código
+
+Requisitos: [Bun](https://bun.sh), `msgfmt` (gettext) e GNOME Shell 51.
+
+```bash
+bun install
+bun run install:local    # build + cópia para ~/.local/share/gnome-shell/extensions
+```
+
+No Wayland o Shell só carrega extensão nova depois de sair e entrar na sessão. Depois:
+
+```bash
+gnome-extensions enable screenshot-draw@mateusseiboth.github.io
+```
+
+`bun run pack` gera o zip para o extensions.gnome.org.
+
+## Desenvolvimento
+
+```bash
+bun run format:check && bun run lint && bun run typecheck && bun test
+```
+
+- Arquitetura: [`doc/arquitetura.md`](doc/arquitetura.md).
+- Testes e shell headless: [`doc/testes.md`](doc/testes.md).
+
+## Licença
+
+GPL-2.0-or-later.

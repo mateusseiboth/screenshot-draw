@@ -1,0 +1,9 @@
+{
+  "uuid": "screenshot-draw@mateusseiboth.github.io",
+  "name": "Screenshot Draw",
+  "description": "Draw on the GNOME screenshot screen before capturing: pen, highlighter, line, arrow, rectangle, ellipse and triangle, with colors, sizes, fill and undo.\n\nThe drawing is saved into the captured image and copied to the clipboard together with it. Works with Selection and Screen modes.",
+  "shell-version": ["51"],
+  "url": "https://github.com/mateusseiboth/screenshot-draw",
+  "gettext-domain": "screenshot-draw",
+  "version-name": "0.1.0"
+}

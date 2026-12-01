@@ -1,5 +1,6 @@
 import Clutter from "gi://Clutter";
 import type St from "gi://St";
+import * as Main from "resource:///org/gnome/shell/ui/main.js";
 
 import { isAnnotationAvailable } from "@domain/capture/captureMode";
 import { AnnotationBoard } from "@domain/drawing/annotationBoard";
@@ -62,6 +63,9 @@ export class ScreenshotDrawFeature extends UndoableFeature {
       connectWithUndo(this.undo, button, "notify::checked", sync),
     );
     connectWithUndo(this.undo, ui, "notify::visible", sync);
+    connectWithUndo(this.undo, Main.layoutManager, "monitors-changed", () =>
+      toolbar.resetPosition(),
+    );
     connectWithUndo(this.undo, ui, "closed", () => this.resetDrawing());
     connectWithUndo(this.undo, ui, "event", (_actor: St.Widget, event: Clutter.Event) =>
       this.onEvent(ui, event),

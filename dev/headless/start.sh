@@ -18,7 +18,10 @@ gsettings set org.gnome.shell disable-user-extensions false
 gsettings set org.gnome.shell enabled-extensions "['sd-devtools@local','$UUID']"
 gsettings set org.gnome.shell welcome-dialog-last-shown-version '999'
 
-gnome-shell --headless --virtual-monitor 1280x800 --wayland --no-x11 \
+DISPLAY_ARGS=(--headless --virtual-monitor 1280x800)
+[ -z "$SD_DEVKIT" ] || DISPLAY_ARGS=(--devkit)
+
+gnome-shell "${DISPLAY_ARGS[@]}" --wayland --no-x11 \
     --wayland-display sd-wl-0 >"$SD_HOME/shell.log" 2>&1 &
 echo $! >"$SD_HOME/shell.pid"
 

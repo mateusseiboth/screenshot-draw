@@ -31,6 +31,7 @@ export const sizeLabels = (): Record<string, string> => ({
 });
 
 export const actionLabels = () => ({
+  move: _("Move Toolbar"),
   fill: _("Fill Shapes"),
   undo: _("Undo"),
   clear: _("Clear Drawing"),

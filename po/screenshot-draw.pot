@@ -33,6 +33,9 @@ msgstr ""
 msgid "Medium"
 msgstr ""
 
+msgid "Move Toolbar"
+msgstr ""
+
 msgid "Orange"
 msgstr ""
 

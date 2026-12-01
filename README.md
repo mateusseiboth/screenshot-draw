@@ -4,6 +4,12 @@ Extensão do GNOME Shell 51 que deixa desenhar na tela de captura (Print Screen)
 tirar o print. O desenho sai gravado na imagem salva em `~/Imagens/Capturas de tela` e na
 cópia da área de transferência, do mesmo jeito que o print normal.
 
+![Tela de captura com desenhos e a barra arrastada para o rodapé](doc/screenshot.png)
+
+O print salvo, com o desenho gravado:
+
+![Print salvo com as marcações](doc/captura-salva.png)
+
 Ao abrir a tela de captura aparece uma barra no topo com:
 
 - **Ferramentas**: seleção de área (o comportamento original), caneta, marca-texto, linha,
@@ -13,6 +19,9 @@ Ao abrir a tela de captura aparece uma barra no topo com:
 - **Cores**: vermelho, laranja, amarelo, verde, azul, roxo, branco e preto.
 - **Espessuras**: fina, média e grossa.
 - **Desfazer** e **Limpar desenho** (limpar também se desfaz).
+
+A barra se move: segure a alça na ponta esquerda e arraste para qualquer lugar do monitor.
+Ela fica onde você deixou nas próximas aberturas e volta ao topo quando os monitores mudam.
 
 O desenho vale nos modos **Seleção** e **Tela**. No modo **Janela** e na gravação de tela a
 barra some e a captura segue o caminho original do GNOME. Fechar a tela de captura apaga o

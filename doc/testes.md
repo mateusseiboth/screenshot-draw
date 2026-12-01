@@ -23,10 +23,17 @@ dev/headless/shot.sh /caminho/tela.png
 dev/headless/stop.sh
 ```
 
+- Para ver e mexer com o mouse: `dev/headless/devkit.sh` sobe o mesmo shell isolado numa
+  janela (`mutter-devkit`) dentro da sessão real. Nesse modo o socket `sd-wl-0` fica no
+  `XDG_RUNTIME_DIR` do host; para abrir um app lá dentro, rode com `SD_DEVKIT=1`,
+  `source dev/headless/env.sh` e `WAYLAND_DISPLAY=sd-wl-0`.
 - No `Eval` não há `Clutter`/`GLib` importados: use `imports.gi.Clutter`.
 - Teclado e ponteiro de verdade: `global.stage.context.get_backend().get_default_seat()
   .create_virtual_device(...)`. O primeiro evento de um dispositivo recém-criado se perde;
   crie o dispositivo numa chamada e mande as teclas na seguinte.
+- O destino de um clique é o ator sob o último movimento processado. Antes de clicar na
+  alça da barra, mande dois ou três movimentos sobre ela com pausa; um movimento só seguido
+  do clique entrega o clique ao seletor de área (`Clutter.PanGesture`).
 - O headless não tem janelas: o botão Janela fica desabilitado. Para testar o modo, marque
   `Main.screenshotUI._windowButton.checked = true` direto.
 - `enableExtension`/`disableExtension` são assíncronos: espere antes de conferir o estado.

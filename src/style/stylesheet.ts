@@ -53,6 +53,17 @@ const TEMPLATE = `
   box-shadow: inset 0 0 0 2px -st-accent-color;
 }
 
+.ssd-grip {
+  padding: 8px 2px;
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.ssd-grip:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
 .ssd-icon {
   icon-size: 16px;
 }

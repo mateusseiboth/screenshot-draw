@@ -53,5 +53,8 @@ new-notifications, com prefixo `sd`.
   modo Tela) e ABAIXO do `_primaryMonitorBin` (painel e barra). `_rebuildMonitorBins`
   reinsere bins abaixo do `_primaryMonitorBin`, por isso `syncOverlay` reposiciona o
   captador toda vez.
+- A posição da barra é `translation_x/y` sobre o lugar do layout, limitada ao monitor só
+  no ARRASTE. Não recalcule ao abrir: no `notify::visible` o `_primaryMonitorBin` ainda
+  mede 0x0 e a conta joga a barra para a borda. Troca de monitor zera a posição.
 - Fechar a tela de captura (`closed`) apaga o desenho e volta para a ferramenta de seleção;
   cor e espessura ficam.

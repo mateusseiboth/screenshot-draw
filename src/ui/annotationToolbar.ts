@@ -11,6 +11,7 @@ import { shortcutKeyOf } from "@domain/keyboard/shortcuts";
 import { sizeClassOf, swatchClassOf } from "@style/stylesheet";
 import { ACTION_ICONS, loadIcon, TOOL_ICONS } from "@ui/icons";
 import { actionLabels, sizeLabels, swatchLabels, toolLabels } from "@ui/labels";
+import { ToolbarMover } from "@ui/toolbarMover";
 
 export interface ToolbarDeps {
   readonly toolbox: Toolbox;
@@ -34,6 +35,7 @@ export class AnnotationToolbar {
     reactive: true,
   });
 
+  private readonly mover = new ToolbarMover(this.actor);
   private readonly tooltips: St.Widget[] = [];
   private readonly toolButtons = new Map<Tool, St.Button>();
   private readonly swatchButtons = new Map<string, St.Button>();
@@ -44,7 +46,13 @@ export class AnnotationToolbar {
 
   constructor(private readonly deps: ToolbarDeps) {
     const actions = actionLabels();
+    const handle = this.mover.createHandle(
+      loadIcon(ACTION_ICONS.move, deps.iconsDir),
+      actions.move,
+    );
 
+    this.addTooltip(handle, actions.move);
+    this.actor.add_child(handle);
     this.actor.add_child(this.buildToolGroup());
     this.fillButton = this.iconButton(
       loadIcon(ACTION_ICONS.fill, deps.iconsDir),
@@ -82,6 +90,10 @@ export class AnnotationToolbar {
     this.fillButton.checked = brush.filled;
     this.undoButton.reactive = board.canUndo;
     this.clearButton.reactive = !board.isEmpty;
+  }
+
+  resetPosition(): void {
+    this.mover.reset();
   }
 
   destroy(): void {
@@ -168,8 +180,8 @@ export class AnnotationToolbar {
     return button;
   }
 
-  private addTooltip(button: St.Button, text: string): void {
-    const tooltip = new Tooltip(button, {
+  private addTooltip(widget: St.Widget, text: string): void {
+    const tooltip = new Tooltip(widget, {
       text,
       style_class: "screenshot-ui-tooltip",
       visible: false,

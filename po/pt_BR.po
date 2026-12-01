@@ -76,3 +76,6 @@ msgstr "Médio"
 
 msgid "Thick"
 msgstr "Grosso"
+
+msgid "Move Toolbar"
+msgstr "Mover a barra"

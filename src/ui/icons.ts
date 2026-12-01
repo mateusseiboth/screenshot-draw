@@ -29,6 +29,7 @@ export const TOOL_ICONS: Record<Tool, IconSource> = {
 };
 
 export const ACTION_ICONS = {
+  move: theme("list-drag-handle-symbolic"),
   fill: bundled("ssd-fill-symbolic"),
   undo: theme("edit-undo-symbolic"),
   clear: theme("edit-clear-all-symbolic"),

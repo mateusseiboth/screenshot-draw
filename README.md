@@ -1,3 +1,5 @@
+<img src="assets/icon.svg" width="96" align="right" alt="">
+
 # Screenshot Draw
 
 Extensão do GNOME Shell 51 que deixa desenhar na tela de captura (Print Screen) antes de
@@ -60,7 +62,8 @@ No Wayland o Shell só carrega extensão nova depois de sair e entrar na sessão
 gnome-extensions enable screenshot-draw@mateusseiboth.github.io
 ```
 
-`bun run pack` gera o zip para o extensions.gnome.org.
+`bun run pack` gera o zip para o extensions.gnome.org. O ícone da página da extensão vai
+por upload no formulário de envio: `assets/icon-128.png` (fonte em `assets/icon.svg`).
 
 ## Desenvolvimento
 
